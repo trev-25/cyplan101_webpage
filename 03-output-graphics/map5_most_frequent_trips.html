@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <title>pydeck</title>
+        <script src="https://api.tiles.mapbox.com/mapbox-gl-js/v1.13.0/mapbox-gl.js"></script>
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap-theme.min.css" />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" />
+    <link rel="stylesheet" href="https://api.tiles.mapbox.com/mapbox-gl-js/v1.13.2/mapbox-gl.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.14.0/dist/maplibre-gl.css" />
+    <script src='https://cdn.jsdelivr.net/npm/@deck.gl/jupyter-widget@~9.4.*/dist/index.js'></script>
+    <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/@deck.gl/widgets@~9.4.*/dist/stylesheet.css' />
+    <style>
+    body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+#deck-container {
+  width: 100vw;
+  height: 100vh;
+}
+
+#deck-container canvas {
+  z-index: 1;
+  background: none;
+}
+
+#deck-container .error_text {
+  color: red;
+  background: none;
+  position: absolute;
+  z-index: 100;
+}
+    </style>
+  </head>
+  <body>
+    <div id="deck-container">
+    </div>
+  </body>
+  <script>
+    const container = document.getElementById('deck-container');
+    const jsonInput = {"controller":true,"initialViewState":{"latitude":40.73,"longitude":-73.99,"pitch":40,"zoom":11.5},"layers":[{"@@type":"ArcLayer","data":[{"e_lat":40.71221958301952,"e_lon":-74.01047229559212,"end_name":"Vesey St & Church St","s_lat":40.720195213861906,"s_lon":-74.01030063716142,"start_name":"North Moore St & Greenwich St","trips":6849},{"e_lat":40.720195213861906,"e_lon":-74.01030063716142,"end_name":"North Moore St & Greenwich St","s_lat":40.71221958301952,"s_lon":-74.01047229559212,"start_name":"Vesey St & Church St","trips":5406},{"e_lat":40.74549729923687,"e_lon":-74.00197138900788,"end_name":"9 Ave & W 22 St","s_lat":40.74173969060119,"s_lon":-73.99415556085332,"start_name":"W 21 St & 6 Ave","trips":5204},{"e_lat":40.765005249828214,"e_lon":-73.95818491006185,"end_name":"1 Ave & E 68 St","s_lat":40.761227399182374,"s_lon":-73.9609402195503,"start_name":"1 Ave & E 62 St","trips":5090},{"e_lat":40.71533790072932,"e_lon":-74.0165835433549,"end_name":"Vesey Pl & River Terrace","s_lat":40.71759895007882,"s_lon":-74.01587963301893,"start_name":"River Ter & Warren St","trips":4356},{"e_lat":40.735639999999975,"e_lon":-73.95866,"end_name":"Franklin St & Dupont St","s_lat":40.742327439150195,"s_lon":-73.95411748905364,"start_name":"Vernon Blvd & 50 Ave","trips":4196},{"e_lat":40.7175449633667,"e_lon":-74.01321909040188,"end_name":"West St & Chambers St","s_lat":40.72771407681696,"s_lon":-74.01129573909948,"start_name":"Pier 40 - Hudson River Park","trips":4056},{"e_lat":40.75516718950097,"e_lon":-74.0005990857325,"end_name":"W 34 St & Hudson Blvd E","s_lat":40.76030096009449,"s_lon":-73.99884221948011,"start_name":"11 Ave & W 41 St","trips":4053},{"e_lat":40.74691959167222,"e_lon":-74.00451887053022,"end_name":"W 22 St & 10 Ave","s_lat":40.74173969060119,"s_lon":-73.99415556085332,"start_name":"W 21 St & 6 Ave","trips":4027},{"e_lat":40.72771407681696,"e_lon":-74.01129573909948,"end_name":"Pier 40 - Hudson River Park","s_lat":40.7175449633667,"s_lon":-74.01321909040188,"start_name":"West St & Chambers St","trips":3883},{"e_lat":40.742327439150195,"e_lon":-73.95411748905364,"end_name":"Vernon Blvd & 50 Ave","s_lat":40.735639999999975,"s_lon":-73.95866,"start_name":"Franklin St & Dupont St","trips":3766},{"e_lat":40.72131900000001,"e_lon":-74.01006500000001,"end_name":"Greenwich St & Hubert St","s_lat":40.722309999999986,"s_lon":-74.0106,"start_name":"Washington St & Laight St","trips":3760},{"e_lat":40.74098300000001,"e_lon":-74.00170200000001,"end_name":"8 Ave & W 16 St","s_lat":40.74334934794269,"s_lon":-74.00681753276268,"start_name":"W 16 St & The High Line","trips":3716},{"e_lat":40.78293909974099,"e_lon":-73.97865170077702,"end_name":"Amsterdam Ave & W 79 St","s_lat":40.77966808989572,"s_lon":-73.98093044669686,"start_name":"Amsterdam Ave & W 73 St","trips":3633},{"e_lat":40.71421099999999,"e_lon":-73.981095,"end_name":"Henry St & Grand St","s_lat":40.71722739915526,"s_lon":-73.9880208403379,"start_name":"Norfolk St & Broome St","trips":3605},{"e_lat":40.77314235932148,"e_lon":-73.95856158079162,"end_name":"E 77 St & 3 Ave","s_lat":40.770955539144666,"s_lon":-73.95356208088988,"start_name":"E 77 St & 1 Ave","trips":3604},{"e_lat":40.74737075687749,"e_lon":-73.94777297977039,"end_name":"45 Ave & 21 St","s_lat":40.747310000000006,"s_lon":-73.95451,"start_name":"46 Ave & 5 St","trips":3569},{"e_lat":40.720195213861906,"e_lon":-74.01030063716142,"end_name":"North Moore St & Greenwich St","s_lat":40.71996118058735,"s_lon":-74.00844320588288,"start_name":"N Moore St & Hudson St","trips":3567},{"e_lat":40.74475147917231,"e_lon":-73.99915362065526,"end_name":"W 22 St & 8 Ave","s_lat":40.74691959167222,"s_lon":-74.00451887053022,"start_name":"W 22 St & 10 Ave","trips":3529},{"e_lat":40.71533790072932,"e_lon":-74.0165835433549,"end_name":"Vesey Pl & River Terrace","s_lat":40.720195213861906,"s_lon":-74.01030063716142,"start_name":"North Moore St & Greenwich St","trips":3517}],"getSourceColor":[42,157,143],"getSourcePosition":"@@=[s_lon, s_lat]","getTargetColor":[230,90,40],"getTargetPosition":"@@=[e_lon, e_lat]","getWidth":"@@=trips / 800","id":"ec0c663a-e62c-45af-967e-e836a69bde2e","pickable":true}],"mapProvider":"carto","mapStyle":"https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json"};
+    const tooltip = {'text': '{start_name} → {end_name}\n{trips} trips in 2023'};
+    const customLibraries = null;
+    const configuration = null;
+
+    const deckInstance = createDeck({
+                  container,
+      jsonInput,
+      tooltip,
+      customLibraries,
+      configuration,
+          });
+
+  </script>
+</html>
